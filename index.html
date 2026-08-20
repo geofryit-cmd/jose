@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Celebration — Contribution List</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background:
+        radial-gradient(circle at 20% 20%, #294d8f 0%, transparent 35%),
+        radial-gradient(circle at 80% 80%, #8b245f 0%, transparent 35%),
+        linear-gradient(135deg, #07152f, #101c3d 50%, #07152f);
+    color: white;
+}
+
+.scene {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    min-height: 600px;
+    overflow: hidden;
+}
+
+.glow {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: rgba(255, 207, 73, 0.12);
+    filter: blur(80px);
+    animation: glowMove 8s ease-in-out infinite alternate;
+}
+
+.glow.one {
+    top: -200px;
+    left: -150px;
+}
+
+.glow.two {
+    bottom: -250px;
+    right: -150px;
+    background: rgba(255, 70, 170, 0.12);
+    animation-delay: 2s;
+}
+
+@keyframes glowMove {
+    from { transform: translate(0,0) scale(1); }
+    to { transform: translate(100px,60px) scale(1.25); }
+}
+
+/* CONFETTI */
+.confetti {
+    position: absolute;
+    top: -30px;
+    width: 8px;
+    height: 18px;
+    opacity: .8;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+    }
+}
+
+/* BALLOONS */
+.balloon {
+    position: absolute;
+    width: 70px;
+    height: 88px;
+    border-radius: 50% 50% 45% 45%;
+    opacity: .9;
+    animation: float 5s ease-in-out infinite;
+}
+
+.balloon::after {
+    content: "";
+    position: absolute;
+    width: 1px;
+    height: 130px;
+    background: rgba(255,255,255,.5);
+    left: 50%;
+    top: 85px;
+}
+
+.balloon::before {
+    content: "";
+    position: absolute;
+    bottom: -3px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 10px solid currentColor;
+}
+
+.b1 {
+    left: 4%;
+    top: 18%;
+    background: #ff4d75;
+    color: #ff4d75;
+}
+
+.b2 {
+    right: 5%;
+    top: 15%;
+    background: #ffd34d;
+    color: #ffd34d;
+    animation-delay: 1s;
+}
+
+.b3 {
+    left: 8%;
+    bottom: 12%;
+    background: #48d7ff;
+    color: #48d7ff;
+    animation-delay: 2s;
+}
+
+.b4 {
+    right: 8%;
+    bottom: 15%;
+    background: #9b65ff;
+    color: #9b65ff;
+    animation-delay: 1.5s;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0) rotate(-3deg); }
+    50% { transform: translateY(-25px) rotate(4deg); }
+}
+
+/* MAIN */
+.content {
+    position: relative;
+    z-index: 10;
+    width: min(1000px, 92%);
+    height: 100%;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card {
+    width: 100%;
+    max-height: 91vh;
+    overflow: hidden;
+    padding: 45px;
+    border-radius: 28px;
+    background: rgba(8, 18, 43, .82);
+    border: 1px solid rgba(255,255,255,.15);
+    box-shadow:
+        0 30px 100px rgba(0,0,0,.45),
+        inset 0 1px rgba(255,255,255,.12);
+    backdrop-filter: blur(18px);
+    text-align: center;
+}
+
+.screen {
+    display: none;
+    animation: enter .8s ease forwards;
+}
+
+.screen.active {
+    display: block;
+}
+
+@keyframes enter {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.cake {
+    font-size: 72px;
+    animation: cakePop 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes cakePop {
+    from { transform: scale(1); }
+    to { transform: scale(1.08) rotate(2deg); }
+}
+
+h1 {
+    margin-top: 18px;
+    font-size: clamp(30px, 5vw, 62px);
+    line-height: 1.1;
+    font-weight: 900;
+    letter-spacing: 2px;
+    background: linear-gradient(90deg, #fff, #ffd65a, #fff);
+    background-size: 200%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shine 3s linear infinite;
+}
+
+@keyframes shine {
+    to { background-position: 200%; }
+}
+
+h2 {
+    margin-top: 12px;
+    color: #ffd65a;
+    font-size: clamp(20px, 3vw, 34px);
+}
+
+.subtitle {
+    margin-top: 25px;
+    color: #dbe4ff;
+    font-size: clamp(16px, 2vw, 21px);
+    line-height: 1.7;
+}
+
+.highlight {
+    margin: 30px auto;
+    padding: 18px 25px;
+    width: fit-content;
+    max-width: 100%;
+    border-radius: 15px;
+    background: linear-gradient(
+        135deg,
+        rgba(255,214,90,.18),
+        rgba(255,255,255,.05)
+    );
+    border: 1px solid rgba(255,214,90,.4);
+    color: #fff;
+    font-size: clamp(17px, 2.5vw, 25px);
+}
+
+.number {
+    color: #ffd65a;
+    font-size: clamp(22px, 4vw, 40px);
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin-top: 12px;
+}
+
+/* CONTRIBUTIONS */
+.list-title {
+    font-size: clamp(24px, 3vw, 34px);
+    color: #ffd65a;
+    margin-bottom: 20px;
+}
+
+.contributions {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px 14px;
+    text-align: left;
+}
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    border-radius: 9px;
+    background: rgba(255,255,255,.055);
+    border-left: 3px solid rgba(255,214,90,.6);
+    font-size: clamp(13px, 1.7vw, 17px);
+    animation: rowIn .5s ease both;
+}
+
+.row strong {
+    color: #fff;
+}
+
+.amount {
+    color: #ffd65a;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+/* CALL TO ACTION */
+.cta {
+    margin: 25px auto 10px;
+    padding: 25px;
+    max-width: 850px;
+    border-radius: 20px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,214,90,.2),
+            rgba(255,255,255,.04)
+        );
+
+    border:
+        1px solid
+        rgba(255,214,90,.45);
+
+    color: #fff;
+
+    font-size:
+        clamp(20px, 3vw, 32px);
+
+    line-height: 1.5;
+
+    font-weight: 700;
+
+    box-shadow:
+        0 15px 40px
+        rgba(0,0,0,.2);
+
+    animation:
+        ctaPulse 2s ease-in-out infinite;
+}
+
+@keyframes ctaPulse {
+    0%,100% {
+        transform: scale(1);
+        box-shadow: 0 15px 40px rgba(0,0,0,.2);
+    }
+
+    50% {
+        transform: scale(1.025);
+        box-shadow:
+            0 20px 50px
+            rgba(255,214,90,.12);
+    }
+}
+
+.cta-small {
+    color: #dbe4ff;
+    font-size: clamp(16px, 2vw, 21px);
+    line-height: 1.6;
+    margin-top: 15px;
+}
+
+/* CLOSING */
+.heart {
+    font-size: 70px;
+    animation: heartbeat 1.2s infinite;
+}
+
+@keyframes heartbeat {
+    0%,100% { transform: scale(1); }
+    15% { transform: scale(1.18); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.12); }
+}
+
+.closing {
+    margin: 25px auto;
+    max-width: 760px;
+    color: #e4eaff;
+    font-size: clamp(18px, 2.5vw, 27px);
+    line-height: 1.6;
+}
+
+.final-message {
+    color: #ffd65a;
+    font-size: clamp(22px, 3vw, 38px);
+    font-weight: 900;
+    margin-top: 25px;
+}
+
+/* PROGRESS */
+.progress {
+    position: absolute;
+    z-index: 20;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+}
+
+.dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.25);
+    transition: .3s;
+}
+
+.dot.active {
+    width: 28px;
+    border-radius: 10px;
+    background: #ffd65a;
+}
+
+/* CONTROLS */
+.controls {
+    position: absolute;
+    z-index: 30;
+    bottom: 45px;
+    right: 25px;
+    display: flex;
+    gap: 8px;
+}
+
+button {
+    border: 1px solid rgba(255,255,255,.2);
+    color: white;
+    background: rgba(255,255,255,.08);
+    padding: 10px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+}
+
+button:hover {
+    background: rgba(255,214,90,.2);
+}
+
+/* START SCREEN */
+#startOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    background:
+        radial-gradient(
+            circle,
+            rgba(30,57,110,.95),
+            rgba(3,10,25,.98)
+        );
+}
+
+.start-title {
+    font-size: clamp(30px, 6vw, 65px);
+    font-weight: 900;
+    color: #ffd65a;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.start-subtitle {
+    color: #dbe4ff;
+    text-align: center;
+    font-size: 18px;
+    max-width: 650px;
+    line-height: 1.6;
+    margin-bottom: 35px;
+    padding: 0 20px;
+}
+
+#startButton {
+    border: none;
+    padding: 18px 35px;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #ffd65a, #ffad42);
+    color: #07152f;
+    font-size: 19px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 15px 50px rgba(255,190,50,.35);
+    animation: startPulse 1.8s infinite;
+}
+
+@keyframes startPulse {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+@media (max-width: 700px) {
+
+    .card {
+        padding: 25px 18px;
+    }
+
+    .contributions {
+        grid-template-columns: 1fr;
+    }
+
+    .balloon {
+        transform: scale(.65);
+    }
+
+    .controls {
+        bottom: 35px;
+        right: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- START -->
+<div id="startOverlay">
+
+    <div class="start-title">
+        🎂 Birthday Celebration 🎉
+    </div>
+
+    <div class="start-subtitle">
+        A special birthday contribution presentation
+        celebrating teamwork, generosity and support.
+        <br><br>
+        Click below to begin the presentation and voice narration.
+    </div>
+
+    <button id="startButton">
+        ▶ START PRESENTATION
+    </button>
+
+</div>
+
+
+<div class="scene">
+
+    <div class="glow one"></div>
+    <div class="glow two"></div>
+
+    <div class="balloon b1"></div>
+    <div class="balloon b2"></div>
+    <div class="balloon b3"></div>
+    <div class="balloon b4"></div>
+
+    <div id="confetti"></div>
+
+
+    <div class="content">
+
+        <div class="card">
+
+
+            <!-- SCREEN 1 -->
+            <section class="screen active">
+
+                <div class="cake">🎂</div>
+
+                <h1>
+                    𝗝𝗢𝗦𝗘’𝗦<br>
+                    𝗕𝗜𝗥𝗧𝗛𝗗𝗔𝗬
+                </h1>
+
+                <h2>
+                    𝗖𝗘𝗟𝗘𝗕𝗥𝗔𝗧𝗜𝗢𝗡 — 𝗖𝗢𝗡𝗧𝗥𝗜𝗕𝗨𝗧𝗜𝗢𝗡 𝗟𝗜𝗦𝗧 🎉
+                </h2>
+
+                <p class="subtitle">
+                    A special celebration made possible through
+                    <strong>
+                        contribution, support, teamwork,
+                        and generosity.
+                    </strong>
+                </p>
+
+            </section>
+
+
+            <!-- SCREEN 2 -->
+            <section class="screen">
+
+                <div class="cake">🤝</div>
+
+                <h2>
+                    𝗗𝗲𝗮𝗿 𝗧𝗲𝗮𝗺,
+                </h2>
+
+                <p class="subtitle">
+
+                    As we prepare to celebrate Jose’s birthday,
+                    let’s come together and contribute towards
+                    making the occasion memorable and successful.
+
+                </p>
+
+                <div class="highlight">
+
+                    Every contribution, regardless of the amount,
+                    is highly appreciated. 🤝🥳
+
+                </div>
+
+            </section>
+
+
+            <!-- SCREEN 3 -->
+            <section class="screen">
+
+                <div class="cake">📱</div>
+
+                <h2>
+                    𝗖𝗢𝗡𝗧𝗥𝗜𝗕𝗨𝗧𝗜𝗢𝗡 𝗡𝗨𝗠𝗕𝗘𝗥
+                </h2>
+
+                <div class="number">
+                    0726577751
+                </div>
+
+                <div class="highlight">
+
+                    <strong>
+                        (𝗚𝗘𝗢𝗙𝗥𝗬)
+                    </strong>
+
+                </div>
+
+                <p class="subtitle">
+
+                    Your generosity and support will help make
+                    Jose’s special birthday memorable and successful.
+
+                </p>
+
+            </section>
+
+
+            <!-- SCREEN 4 -->
+            <section class="screen">
+
+                <div class="list-title">
+                    📋 𝗖𝗢𝗡𝗧𝗥𝗜𝗕𝗨𝗧𝗜𝗢𝗡 𝗟𝗜𝗦𝗧
+                </div>
+
+                <div class="contributions">
+
+                    <div class="row">
+                        <strong>
+                            𝟭. JOSE JR
+                        </strong>
+
+                        <span class="amount">
+                            KSh 5,000
+                        </span>
+                    </div>
+
+                    <div class="row">
+                        <strong>
+                            𝟮. 𝗥𝗘𝗟𝗘𝗡𝗧𝗟𝗘𝗦𝗦
+                        </strong>
+
+                        <span class="amount">
+                            KSh 1,000
+                        </span>
+                    </div>
+
+                    <div class="row">
+                        <strong>
+                            𝟯. Tonny
+                        </strong>
+
+                        <span class="amount">
+                            KSh 1,000
+                        </span>
+                    </div>
+
+                    <div class="row">
+                        <strong>
+                            𝟰. Night nurse-Amoh
+                        </strong>
+
+                        <span class="amount">
+                            KSh 1,000
+                        </span>
+                    </div>
+
+                    <div class="row">
+                        <strong>
+                            𝟱. spoiler G
+                        </strong>
+
+                        <span class="amount">
+                            KSh 1,000
+                        </span>
+                    </div>
+
+                </div>
+
+
+                <div class="cta">
+
+                    🙏 𝗟𝗘𝗧’𝗦 𝗔𝗗𝗗 𝗠𝗢𝗥𝗘 𝗡𝗔𝗠𝗘𝗦 𝗧𝗢 𝗧𝗛𝗘
+                    𝗖𝗢𝗡𝗧𝗥𝗜𝗕𝗨𝗧𝗜𝗢𝗡 𝗟𝗜𝗦𝗧! 🎉
+
+                </div>
+
+                <div class="cta-small">
+
+                    Every additional contribution brings us
+                    one step closer to making Jose’s birthday
+                    truly memorable. ❤️
+
+                </div>
+
+            </section>
+
+
+            <!-- SCREEN 5 -->
+            <section class="screen">
+
+                <div class="heart">
+                    ❤️
+                </div>
+
+                <h1>
+                    𝗘𝗩𝗘𝗥𝗬 𝗖𝗢𝗡𝗧𝗥𝗜𝗕𝗨𝗧𝗜𝗢𝗡
+                    𝗖𝗢𝗨𝗡𝗧𝗦!
+                </h1>
+
+                <p class="closing">
+
+                    Let’s come together to show our support,
+                    generosity, and appreciation.
+
+                    Every contribution helps make Jose’s
+                    birthday celebration more meaningful.
+
+                </p>
+
+                <div class="final-message">
+
+                    𝗟𝗘𝗧’𝗦 𝗠𝗔𝗞𝗘 𝗝𝗢𝗦𝗘’𝗦 𝗦𝗣𝗘𝗖𝗜𝗔𝗟 𝗗𝗔𝗬
+                    𝗔 𝗖𝗘𝗟𝗘𝗕𝗥𝗔𝗧𝗜𝗢𝗡 𝗧𝗢 𝗥𝗘𝗠𝗘𝗠𝗕𝗘𝗥! 🎉🎂🤝
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </div>
+
+
+    <div
+        class="progress"
+        id="progress">
+    </div>
+
+
+    <div class="controls">
+
+        <button onclick="previous()">‹</button>
+
+        <button
+            onclick="togglePause()"
+            id="pauseBtn">
+            Ⅱ
+        </button>
+
+        <button onclick="next()">›</button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =====================================================
+   CONFETTI
+===================================================== */
+
+const confettiContainer =
+    document.getElementById("confetti");
+
+const colors = [
+    "#ffd65a",
+    "#ff4d75",
+    "#48d7ff",
+    "#9b65ff",
+    "#ffffff",
+    "#65e6a5"
+];
+
+for (let i = 0; i < 120; i++) {
+
+    const piece =
+        document.createElement("div");
+
+    piece.className = "confetti";
+
+    piece.style.left =
+        Math.random() * 100 + "%";
+
+    piece.style.background =
+        colors[
+            Math.floor(
+                Math.random() * colors.length
+            )
+        ];
+
+    piece.style.animationDuration =
+        (4 + Math.random() * 6) + "s";
+
+    piece.style.animationDelay =
+        (-Math.random() * 8) + "s";
+
+    piece.style.transform =
+        `rotate(${Math.random() * 360}deg)`;
+
+    confettiContainer.appendChild(piece);
+}
+
+
+/* =====================================================
+   SLIDES
+===================================================== */
+
+const screens =
+    document.querySelectorAll(".screen");
+
+const progress =
+    document.getElementById("progress");
+
+let current = 0;
+let paused = false;
+let timer = null;
+
+
+/* =====================================================
+   VOICE NARRATION
+===================================================== */
+
+const narration = [
+
+`Jose's birthday celebration.
+
+Contribution list.
+
+A special celebration made possible through contribution,
+support, teamwork, and generosity.`,
+
+`Dear Team.
+
+As we prepare to celebrate Jose's birthday,
+let's come together and contribute towards making
+the occasion memorable and successful.
+
+Every contribution, regardless of the amount,
+is highly appreciated.`,
+
+`Contribution number.
+
+Zero seven two six five seven seven seven five one.
+
+Geofry.
+
+Your generosity and support will help make
+Jose's special birthday memorable and successful.`,
+
+`Contribution list.
+
+Number one. Jose Junior. Five thousand Kenya shillings.
+
+Number two. Relentless. One thousand Kenya shillings.
+
+Number three. Tonny. One thousand Kenya shillings.
+
+Number four. Night Nurse Amoh. One thousand Kenya shillings.
+
+Number five. Spoiler G. One thousand Kenya shillings.
+
+Let's add more names to the contribution list.
+
+Every additional contribution brings us one step closer
+to making Jose's birthday truly memorable.`,
+
+`Every contribution counts.
+
+Let's come together to show our support,
+generosity, and appreciation.
+
+Every contribution helps make Jose's birthday
+celebration more meaningful.
+
+Let's make Jose's special day
+a celebration to remember.`
+
+];
+
+
+/* =====================================================
+   VOICES
+===================================================== */
+
+let voices = [];
+
+function loadVoices() {
+    voices =
+        window.speechSynthesis.getVoices();
+}
+
+loadVoices();
+
+window.speechSynthesis.onvoiceschanged =
+    loadVoices;
+
+
+/* =====================================================
+   FIND MALE VOICE
+===================================================== */
+
+function getMaleVoice() {
+
+    const maleKeywords = [
+        "male",
+        "david",
+        "mark",
+        "daniel",
+        "george",
+        "james",
+        "alex",
+        "fred",
+        "guy",
+        "arthur"
+    ];
+
+    let voice =
+        voices.find(v => {
+
+            const name =
+                v.name.toLowerCase();
+
+            return maleKeywords.some(
+                keyword =>
+                    name.includes(keyword)
+            );
+
+        });
+
+    if (!voice) {
+
+        voice =
+            voices.find(v =>
+                v.lang
+                    .toLowerCase()
+                    .startsWith("en")
+            );
+
+    }
+
+    return voice || null;
+}
+
+
+/* =====================================================
+   SPEAK CURRENT SCREEN
+===================================================== */
+
+function speakCurrentScreen() {
+
+    window.speechSynthesis.cancel();
+
+    const text =
+        narration[current];
+
+    if (!text) return;
+
+    const speech =
+        new SpeechSynthesisUtterance(text);
+
+    const maleVoice =
+        getMaleVoice();
+
+    if (maleVoice) {
+        speech.voice =
+            maleVoice;
+    }
+
+    speech.lang = "en-US";
+
+    speech.pitch = 0.72;
+
+    speech.rate = 0.86;
+
+    speech.volume = 1;
+
+    speech.onend = function() {
+
+        if (!paused) {
+
+            timer = setTimeout(
+                () => {
+
+                    if (
+                        current ===
+                        screens.length - 1
+                    ) {
+
+                        showScreen(0);
+
+                    } else {
+
+                        showScreen(
+                            current + 1
+                        );
+
+                    }
+
+                },
+                1800
+            );
+
+        }
+
+    };
+
+    window.speechSynthesis
+        .speak(speech);
+}
+
+
+/* =====================================================
+   PROGRESS DOTS
+===================================================== */
+
+screens.forEach((_, index) => {
+
+    const dot =
+        document.createElement("div");
+
+    dot.className = "dot";
+
+    if (index === 0) {
+        dot.classList.add("active");
+    }
+
+    progress.appendChild(dot);
+
+});
+
+
+/* =====================================================
+   SHOW SCREEN
+===================================================== */
+
+function showScreen(index) {
+
+    current =
+        (index + screens.length)
+        % screens.length;
+
+    screens.forEach(
+        (screen, i) => {
+
+            screen.classList.toggle(
+                "active",
+                i === current
+            );
+
+        }
+    );
+
+    document
+        .querySelectorAll(".dot")
+        .forEach(
+            (dot, i) => {
+
+                dot.classList.toggle(
+                    "active",
+                    i === current
+                );
+
+            }
+        );
+
+    clearTimeout(timer);
+
+    speakCurrentScreen();
+}
+
+
+/* =====================================================
+   NEXT / PREVIOUS
+===================================================== */
+
+function next() {
+
+    window.speechSynthesis.cancel();
+
+    showScreen(current + 1);
+}
+
+function previous() {
+
+    window.speechSynthesis.cancel();
+
+    showScreen(current - 1);
+}
+
+
+/* =====================================================
+   PAUSE / PLAY
+===================================================== */
+
+function togglePause() {
+
+    const speech =
+        window.speechSynthesis;
+
+    if (
+        speech.speaking &&
+        !speech.paused
+    ) {
+
+        speech.pause();
+
+        paused = true;
+
+        document
+            .getElementById("pauseBtn")
+            .textContent = "▶";
+
+    }
+
+    else if (speech.paused) {
+
+        speech.resume();
+
+        paused = false;
+
+        document
+            .getElementById("pauseBtn")
+            .textContent = "Ⅱ";
+
+    }
+
+    else {
+
+        paused = false;
+
+        speakCurrentScreen();
+
+    }
+}
+
+
+/* =====================================================
+   KEYBOARD
+===================================================== */
+
+document.addEventListener(
+    "keydown",
+    function(e) {
+
+        if (e.key === "ArrowRight") {
+            next();
+        }
+
+        if (e.key === "ArrowLeft") {
+            previous();
+        }
+
+        if (e.code === "Space") {
+
+            e.preventDefault();
+
+            togglePause();
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   START PRESENTATION
+===================================================== */
+
+document
+    .getElementById("startButton")
+    .addEventListener(
+        "click",
+        function() {
+
+            document
+                .getElementById(
+                    "startOverlay"
+                )
+                .style.display = "none";
+
+            loadVoices();
+
+            current = 0;
+
+            paused = false;
+
+            showScreen(0);
+
+        }
+    );
+
+
+/* =====================================================
+   CLEAN UP
+===================================================== */
+
+window.addEventListener(
+    "beforeunload",
+    function() {
+
+        window.speechSynthesis.cancel();
+
+    }
+);
+
+</script>
+
+</body>
+</html>
